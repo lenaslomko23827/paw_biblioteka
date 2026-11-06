@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteka</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -18,6 +19,9 @@
             <a href="#about">O bibliotece</a>
             <a href="#books">Książki</a>
             <a href="#rules">Jak wypożyczyć?</a>
+            <a href="add_book.html">
+    Dodaj książkę
+</a>
         </nav>
     </header>
 
@@ -47,7 +51,7 @@
 
         <section id="books">
             <h2>Polecane książki</h2>
-
+<div class="table-container">
             <table>
                 <thead>
                     <tr>
@@ -78,9 +82,11 @@
 <tr>
 
                 </tbody>
+               
             </table>
-
-            <article>
+            </div>
+            <div class="book-list">
+            <article class="book-card">
                 <h3>Solaris</h3>
 
                 <div class="book-info">
@@ -99,7 +105,7 @@
                 </p>
             </article>
 
-            <article>
+            <article class="book-card">
                 <h3>Lalka</h3>
 
                 <p>
@@ -112,7 +118,7 @@
                 </p>
             </article>
 
-            <article>
+            <article class="book-card">
                 <h3>Hobbit</h3>
 
                 <p>
@@ -125,7 +131,7 @@
                 </p>
             </article>
 
-            <article>
+            <article class="book-card">
     <h3>Mały Książę</h3>
 
     <div class="book-info">
@@ -143,8 +149,58 @@
         z mieszkańcami różnych planet.
     </p>
 </article>
+</div>
         </section>
+        <section id="search">
+    <h2>Wyszukaj książkę</h2>
 
+   <form  class="search-form" method="get">
+
+    <div>
+        <label for="query">
+            Tytuł lub autor:
+        </label>
+
+        <input
+            type="text"
+            id="query"
+            name="query"
+            placeholder="np. Solaris"
+        >
+    </div>
+
+    <div>
+        <label for="search-category">
+            Kategoria:
+        </label>
+
+        <select
+            id="search-category"
+            name="category"
+        >
+            <option value="">
+                Wszystkie
+            </option>
+
+            <option value="fantasy">
+                Fantasy
+            </option>
+
+            <option value="science-fiction">
+                Science fiction
+            </option>
+
+            <option value="crime">
+                Kryminał
+            </option>
+        </select>
+    </div>
+
+    <button type="submit">
+        Szukaj
+    </button>
+
+</form>
         <section id="rules">
             <h2>Jak wypożyczyć książkę?</h2>
 
@@ -168,7 +224,7 @@
                 <li>wypożyczenia.</li>
             </ul>
         </section>
-
+    </form>
     </main>
 
     <footer>
