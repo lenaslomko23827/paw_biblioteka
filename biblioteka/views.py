@@ -1,37 +1,56 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+
+
+from .models import Book, Author
 
 
 def home(request):
+    context = {
+        "books_count": Book.objects.count(),
+        "authors_count": Author.objects.count(),
+    }
+
     return render(
         request,
         "biblioteka/home.html",
+        context,
     )
 
 
 def book_list(request):
-    books = [
-        {
-            "title": "Solaris",
-            "author": "Stanisław Lem",
-            "year": 1961,
-            "available": True,
-        },
-        {
-            "title": "Lalka",
-            "author": "Bolesław Prus",
-            "year": 1890,
-            "available": False,
-        },
-        {
-            "title": "Hobbit",
-            "author": "J.R.R. Tolkien",
-            "year": 1937,
-            "available": True,
-        },
-    ]
+    books = Book.objects.all().order_by(
+        "title",
+    )
+
+    query = request.GET.get(
+        "query",
+        "",
+    )
+
+    available_filter = request.GET.get(
+        "available",
+        "",
+    )
+
+    if query:
+        books = books.filter(
+            title__icontains=query,
+        )
+
+    if available_filter == "yes":
+        books = books.filter(
+            available=True,
+        )
+
+    elif available_filter == "no":
+        books = books.filter(
+            available=False,
+        )
 
     context = {
         "books": books,
+        "query": query,
+        "available_filter": available_filter,
     }
 
     return render(
@@ -40,11 +59,17 @@ def book_list(request):
         context,
     )
 
-
 def author_list(request):
+    authors = Author.objects.all()
+
+    context = {
+        "authors": authors,
+    }
+
     return render(
         request,
         "biblioteka/author_list.html",
+        context,
     )
 
 
@@ -54,4 +79,41 @@ def contact(request):
         "biblioteka/contact.html",
     )
 
+
+def about(request):
+    return render(
+        request,
+        "biblioteka/about.html",
+    )
+
+def book_detail(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    context = {
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_detail.html",
+        context,
+    )
     
+def author_detail(request, author_id):
+    author = get_object_or_404(
+        Author,
+        id=author_id,
+    )
+
+    context = {
+        "author": author,
+    }
+
+    return render(
+        request,
+        "biblioteka/author_detail.html",
+        context,
+    )
