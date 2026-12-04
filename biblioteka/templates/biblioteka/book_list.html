@@ -75,6 +75,14 @@
 </a>
         <h2>Lista książek</h2>
 
+        <a
+            class="button-link"
+            href="{% url 'book_add' %}"
+            style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
+        >
+            Dodaj książkę
+        </a>
+
         <div class="book-list">
 
             {% for book in books %}

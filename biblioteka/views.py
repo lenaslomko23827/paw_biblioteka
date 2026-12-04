@@ -1,8 +1,8 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 
 
 from .models import Book, Author
-
+from .forms import BookForm, AuthorForm
 
 def home(request):
     context = {
@@ -115,5 +115,59 @@ def author_detail(request, author_id):
     return render(
         request,
         "biblioteka/author_detail.html",
+        context,
+    )
+def book_add(request):
+
+    if request.method == "POST":
+        form = BookForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "book_list",
+            )
+
+    else:
+        form = BookForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_form.html",
+        context,
+    )
+    {% extends "biblioteka/base.html" %}
+
+def author_add(request):
+
+    if request.method == "POST":
+        form = AuthorForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "author_list",
+            )
+
+    else:
+        form = AuthorForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "biblioteka/author_form.html",
         context,
     )
