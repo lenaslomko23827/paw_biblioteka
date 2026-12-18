@@ -22,7 +22,7 @@ def book_list(request):
         "title",
     )
 
-    query = request.GET.get(
+     query = request.GET.get(
         "query",
         "",
     )
@@ -127,9 +127,12 @@ def book_add(request):
         if form.is_valid():
             form.save()
 
+            book = form.save()
+
             return redirect(
-                "book_list",
-            )
+            "book_detail",
+            book_id=book.id,
+)
 
     else:
         form = BookForm()
@@ -143,7 +146,6 @@ def book_add(request):
         "biblioteka/book_form.html",
         context,
     )
-    {% extends "biblioteka/base.html" %}
 
 def author_add(request):
 
@@ -153,10 +155,11 @@ def author_add(request):
         )
 
         if form.is_valid():
-            form.save()
+            author = form.save()
 
             return redirect(
-                "author_list",
+                "author_detail",
+                author_id=author.id,
             )
 
     else:
@@ -169,5 +172,145 @@ def author_add(request):
     return render(
         request,
         "biblioteka/author_form.html",
+        context,
+    )
+
+def book_edit(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    if request.method == "POST":
+        form = BookForm(
+            request.POST,
+            instance=book,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "book_detail",
+                book_id=book.id,
+            )
+
+    else:
+        form = BookForm(
+            instance=book,
+        )
+
+    context = {
+        "form": form,
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_form.html",
+        context,
+    )
+
+def book_delete(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    if request.method == "POST":
+        book.delete()
+
+        return redirect(
+            "book_list",
+        )
+
+    context = {
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_confirm_delete.html",
+        context,
+    )
+
+def author_edit(request, author_id):
+    author = get_object_or_404(
+        Author,
+        id=author_id,
+    )
+
+    if request.method == "POST":
+        form = AuthorForm(
+            request.POST,
+            instance=author,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "author_detail",
+                author_id=author.id,
+            )
+
+    else:
+        form = AuthorForm(
+            instance=author,
+        )
+
+    context = {
+        "form": form,
+        "author": author,
+    }
+
+    return render(
+        request,
+        "biblioteka/author_form.html",
+        context,
+    )
+
+def author_delete(request, author_id):
+    author = get_object_or_404(
+        Author,
+        id=author_id,
+    )
+
+    if request.method == "POST":
+        author.delete()
+
+        return redirect(
+            "author_list",
+        )
+
+    context = {
+        "author": author,
+    }
+
+    return render(
+        request,
+        "biblioteka/author_confirm_delete.html",
+        context,
+    )
+def book_delete(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    if request.method == "POST":
+        book.delete()
+
+        return redirect(
+            "book_list",
+        )
+
+    context = {
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_confirm_delete.html",
         context,
     )
